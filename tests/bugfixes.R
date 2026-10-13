@@ -165,8 +165,7 @@ shift <- sh * xx
 d <- data.frame(y = h2y( shift + FZi(U) / scale),
                 x = x)
 m <- BoxCox(y ~ x | x, data = d, scale_shift = TRUE)
-coef(m)
-try(diag(vcov(m)))
+try(diag(vcov(m))) ### failed
 
 ### constraints in remove intercept were incorrect
 ### spotted by Balint
@@ -267,16 +266,20 @@ cf <- coef(as.mlt(m1))
 i <- match(names(cf0), names(cf))
 
 f <- function(x) logLik(m1, parm = x)
-all.equal(solve(-hessian(f, cf))[i,i], vcov(m1), check.attributes = FALSE)
+stopifnot(all.equal(solve(-hessian(f, cf))[i,i], vcov(m1), 
+                    tol = 1e-4, check.attributes = FALSE))
 
 f <- function(x) logLik(m2, parm = x)
-all.equal(solve(-hessian(f, cf))[i,i], vcov(m2), check.attributes = FALSE)
+stopifnot(all.equal(solve(-hessian(f, cf))[i,i], vcov(m2), 
+                    tol = 1e-4, check.attributes = FALSE))
 
 f <- function(x) logLik(m3, parm = x)
-all.equal(solve(-hessian(f, cf))[i,i], vcov(m3), check.attributes = FALSE)
+stopifnot(all.equal(solve(-hessian(f, cf))[i,i], vcov(m3), 
+                    tol = 1e-4, check.attributes = FALSE))
 
 f <- function(x) logLik(m4, parm = x)
-all.equal(solve(-hessian(f, cf))[i,i], vcov(m4), check.attributes = FALSE)
+stopifnot(all.equal(solve(-hessian(f, cf))[i,i], vcov(m4), 
+                    tol = .1, check.attributes = FALSE))
 
 ### existing fixed parameters in perm_test.mmlt
 N <- 50

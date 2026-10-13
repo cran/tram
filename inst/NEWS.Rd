@@ -2,6 +2,12 @@
 \name{NEWS}
 \title{NEWS file for the tram package}
 
+\section{Changes in Version 1.4-7 (2026-10-13)}{
+  \itemize{
+    \item{Remove suggested and now archived \pkg{Stat2Data} package.}
+  }
+}
+
 \section{Changes in Version 1.4-6 (2026-09-28)}{
   \itemize{
     \item{Robustify checks.}
