@@ -14,7 +14,7 @@ bibentry(bibtype="Article",
 
 bibentry(bibtype="Article",
          title = "Most Likely Transformations: The mlt Package",
-         author = c(person("Torsten Hothorn")),
+         author = c(person("Torsten", "Hothorn")),
          journal      = "Journal of Statistical Software",
          year         = "2020",
          volume       = "92",

@@ -631,9 +631,7 @@ quantile(exp(-rbeta[, ncol(rbeta)]), prob = c(.025, .5, .975))
 
 ## ----mtram-CAO_SR_2, cache = FALSE---------------------------------------
 CAO_SR_2 <- Survreg(iDFS2 | 0 + strat_n:strat_t ~ randarm, data = CAOsurv)
-### speed-up vignette compilation by allowing early stopping during optimisation
-fastoptH <- mltoptim(abstol = 1e-3, reltol = 1e-3, hessian = TRUE)
-CAO_SR_2_mtram <- mtram(CAO_SR_2, ~ (1 | Block), data = CAOsurv, optim = fastoptH)
+CAO_SR_2_mtram <- mtram(CAO_SR_2, ~ (1 | Block), data = CAOsurv)
 logLik(CAO_SR_2_mtram)
 (cf <- coef(CAO_SR_2_mtram))
 (OR_2 <- exp(-cf["randarm5-FU + Oxaliplatin"] / sqrt(cf["gamma1"]^2 + 1)))
@@ -649,8 +647,7 @@ quantile(exp(-rbeta[, ncol(rbeta)]), prob = c(.025, .5, .975))
 ## ----mtram-CAO_Cox_2, cache = FALSE--------------------------------------
 CAO_Cox_2 <- Coxph(iDFS2 | 0 + strat_n:strat_t ~ randarm, data = CAOsurv)
 logLik(CAO_Cox_2)
-CAO_Cox_2_mtram <- mtram(CAO_Cox_2, ~ (1 | Block), data = CAOsurv, 
-                         optim = fastoptH)
+CAO_Cox_2_mtram <- mtram(CAO_Cox_2, ~ (1 | Block), data = CAOsurv)
 logLik(CAO_Cox_2_mtram)
 coef(CAO_Cox_2_mtram)
 

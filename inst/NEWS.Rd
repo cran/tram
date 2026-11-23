@@ -2,6 +2,13 @@
 \name{NEWS}
 \title{NEWS file for the tram package}
 
+\section{Changes in Version 1.4-8 (2026-11-23)}{
+  \itemize{
+    \item{Add simulation code for NAMI Biometrics paper \doi{10.1093/biomtc/ujag065}.}
+    \item{Avoid changing optimiser defaults in \code{mtram} vignette.}
+  }
+}
+
 \section{Changes in Version 1.4-7 (2026-10-13)}{
   \itemize{
     \item{Remove suggested and now archived \pkg{Stat2Data} package.}
